@@ -1,8 +1,7 @@
-# Sentiment labels for short cryptocurrency comments
+# Sentiment labels for eight cryptocurrency comments
 
-This notebook uses eight example comments to exercise a three-class DistilBERT classifier. With the built-in data, six comments go into training and two into evaluation. A single changed prediction would move accuracy by 50 percentage points. That makes the fixture useful for checking the pipeline and far too small for a claim about market sentiment. [Inspect the examples and split](Cryptocurrency%20Sentiment%20Analysis%20System.ipynb).
+The old random split put both neutral comments in the test set. DistilBERT had never seen that label during training. The [notebook](Cryptocurrency%20Sentiment%20Analysis%20System.ipynb) now trains on five distinct comments and holds out one positive, one neutral and one negative. It compares its predictions with the most frequent training label on those same three comments.
 
-The model reads one comment at a time and assigns negative, neutral or positive sentiment. The default input comes entirely from the examples in the cell. There is no live feed, price history or trading target.
+In the pinned CPU run, the classifier called all three held-out comments positive. It and the training-majority baseline each got one of three right. One prediction moves accuracy by 33 percentage points. The three extra comments at the end exercise inference and have no reference labels. On a larger CSV the split keeps at least one example of each label on each side. Duplicate comments are collapsed before splitting, and conflicting labels on the same comment stop the run.
 
-When `crypto_tweets.csv` exists in the working directory, the notebook uses its `tweet` and `sentiment` columns. Otherwise it writes the eight sample rows there. The artifact is an archived training example with no retained checkpoint or reported test result. In the original reporting call, a two-row split can omit a class, so a three-name classification report needs explicit class IDs (`labels=[0, 1, 2]`).
-
+On Python 3.11, install the tested dependencies with `python -m pip install -r requirements.txt`, then run the notebook in a fresh directory. It downloads a pinned DistilBERT checkpoint on first use and writes the eight sample comments to `crypto_tweets.csv` if the file is missing. A replacement CSV needs `tweet` and `sentiment` columns and the labels `Negative`, `Neutral` or `Positive`. This exercise has no market feed or price target.
